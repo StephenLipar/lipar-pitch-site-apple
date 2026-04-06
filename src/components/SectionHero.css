@@ -1,11 +1,10 @@
 .hero-section {
-    min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
     background-color: var(--color-bg-dark);
     color: var(--color-content-light);
     padding: var(--section-padding);
+    padding-top: clamp(8rem, 15vh, 12rem);
     box-sizing: border-box;
 }
 
