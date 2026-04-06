@@ -1,0 +1,221 @@
+.performance-graphs-wrapper {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.performance-graph-container {
+    width: 100%;
+    border-radius: 12px;
+    background-color: var(--color-bg-dark-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.graph-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.75rem;
+}
+
+.graph-header h4 {
+    font-family: var(--font-family-heading);
+    font-size: 0.875rem;
+    color: #FFFFFF;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.5rem 0;
+}
+
+.graph-subtitle {
+    font-size: 0.85rem;
+    color: var(--color-content-muted-light);
+    margin: 0;
+}
+
+.graph-svg-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chart-svg {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    overflow: visible;
+}
+
+.grid-line {
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 1;
+}
+
+.grid-axis {
+    stroke: rgba(255, 255, 255, 0.2);
+    stroke-width: 1;
+}
+
+.axis-label {
+    fill: var(--color-content-muted-light);
+    font-size: 11px;
+    font-family: var(--font-family-body);
+}
+
+.axis-label.text-center {
+    text-anchor: middle;
+}
+
+.axis-label.y-label {
+    text-anchor: end;
+}
+
+.axis-label.muted {
+    font-size: 10px;
+    fill: rgba(255, 255, 255, 0.4);
+}
+
+.axis-label.active-axis {
+    fill: var(--color-action-blue);
+    font-weight: 700;
+}
+
+.point-label {
+    fill: #FFFFFF;
+    font-size: 13px;
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.point-label.highlight-teal {
+    fill: var(--color-accent-teal);
+    font-size: 15px;
+}
+
+.point-label.hero-stat {
+    fill: var(--color-accent-green);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.graph-footer {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.graph-footer p {
+    font-size: 0.75rem;
+    color: var(--color-content-muted-dark);
+    margin: 0;
+}
+
+/* Animations */
+.train-bar {
+    fill: var(--color-action-blue);
+    opacity: 0.7;
+    stroke: rgba(0, 102, 255, 0.4);
+    stroke-width: 1px;
+    border-radius: 4px;
+}
+
+.accuracy-pill {
+    fill: #0077FF;
+    /* Brighter, perfectly opaque blue */
+}
+
+.accuracy-pill.highlight-pill {
+    fill: #10B981;
+    /* Bright green */
+}
+
+.overlay-metric {
+    font-family: var(--font-family-heading);
+    font-size: 14px;
+    font-weight: 700;
+    fill: #FFFFFF;
+}
+
+.overlay-metric.highlight {
+    fill: #000000;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.overlay-metric-label {
+    font-family: var(--font-family-heading);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: var(--color-accent-green);
+}
+
+.chart-area {
+    opacity: 0;
+    animation: fadeIn 1s forwards ease-in-out;
+    animation-delay: 0.5s;
+}
+
+.chart-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 1.5s forwards ease-out;
+    animation-delay: 0.5s;
+}
+
+/* Original long-delay animation for background elements */
+.data-points circle,
+.data-points text {
+    opacity: 0;
+    animation: fadeIn 0.5s forwards ease-in-out;
+    animation-delay: 1.5s;
+}
+
+/* Fast pop-in for the highly visible overlays, avoiding transparency traps */
+.accuracy-overlays rect,
+.accuracy-overlays text,
+.accuracy-overlays circle {
+    opacity: 0;
+    animation: fadeIn 0.4s forwards ease-out;
+    animation-delay: 0.8s;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .performance-graphs-wrapper {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .performance-graph-container {
+        padding: 1.25rem 0.75rem;
+        /* Reduce padding slightly but maintain breathing room */
+    }
+
+    .graph-svg-wrapper {
+        /* Encourage SVGs to take full width of container */
+        width: 100%;
+    }
+
+    .chart-svg {
+        /* Don't restrict the height as strictly on mobile so it can maintain aspect ratio */
+        max-height: none;
+    }
+}

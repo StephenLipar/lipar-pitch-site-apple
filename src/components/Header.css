@@ -1,0 +1,155 @@
+.lipar-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(17, 17, 17, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1rem 0;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lipar-logo-svg {
+    width: 40px;
+    height: 40px;
+}
+
+/* Logo Animations */
+.lipar-logo-svg .ring {
+    transform-origin: 50px 50px;
+}
+
+.lipar-logo-svg .outer {
+    animation: pulseRing 4s infinite ease-in-out;
+}
+
+.lipar-logo-svg .middle {
+    animation: pulseRing 4s infinite ease-in-out;
+    animation-delay: 0.2s;
+}
+
+.lipar-logo-svg .inner {
+    animation: pulseRing 4s infinite ease-in-out;
+    animation-delay: 0.4s;
+}
+
+.lipar-logo-svg .logo-l-shape {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+    animation: drawL 3s ease-out forwards;
+}
+
+.lipar-logo-svg .logo-dot {
+    opacity: 0;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    animation-delay: 1s;
+}
+
+.logo-text {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-family-heading);
+}
+
+.logo-text .lipar {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    letter-spacing: 0.02em;
+}
+
+.logo-text .golf {
+    font-weight: 300;
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    margin-left: 4px;
+}
+
+.logo-text .blue-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-action-blue);
+    border-radius: 50%;
+    top: 4px;
+    left: 8px;
+    /* Optically placing dot over the 'i' */
+    box-shadow: 0 0 8px var(--color-action-blue);
+}
+
+@keyframes pulseRing {
+
+    0%,
+    100% {
+        stroke: rgba(0, 102, 255, 0.6);
+        stroke-width: 6;
+    }
+
+    50% {
+        stroke: rgba(0, 102, 255, 1);
+        stroke-width: 7;
+    }
+}
+
+@keyframes drawL {
+    0% {
+        stroke-dashoffset: 100;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 640px) {
+    .header-container {
+        padding: 0 1rem;
+    }
+
+    .logo-text .lipar,
+    .logo-text .golf {
+        font-size: 1.25rem;
+    }
+
+    .logo-text .blue-dot {
+        top: 3px;
+        left: 6px;
+        width: 5px;
+        height: 5px;
+    }
+
+    .header-cta .button {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+}

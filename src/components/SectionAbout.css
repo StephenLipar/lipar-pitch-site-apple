@@ -1,0 +1,384 @@
+/* SectionAbout.css - Minimalist, High-Contrast Dark Mode Institutional Framework */
+
+/* SectionAbout.css - Minimalist, High-Contrast Dark Mode Institutional Framework */
+
+.about-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 10, 10, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    color: var(--color-content-light);
+    font-family: var(--font-family-body);
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.about-overlay.open {
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+}
+
+.about-close-button {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background: transparent;
+    border: none;
+    color: var(--color-action-blue);
+    cursor: pointer;
+    z-index: 10000;
+    transition: transform 0.3s ease, color 0.3s ease;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-close-button:hover {
+    transform: rotate(90deg);
+    color: #FFFFFF;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    padding: 8rem 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+}
+
+.about-overlay.open .about-container {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Typography Utilities */
+.institutional-label {
+    font-family: var(--font-family-heading);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-action-blue);
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.margin-bottom-large {
+    margin-bottom: 4rem;
+}
+
+/* 1. Hero Section */
+.about-hero {
+    max-width: 900px;
+    margin: 0 auto 8rem auto;
+    border-left: 2px solid var(--color-action-blue);
+    padding-left: 2rem;
+}
+
+.investment-thesis-headline {
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+}
+
+.investment-thesis-body {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--color-content-muted-dark);
+    font-weight: 300;
+}
+
+/* 2. Founder Matrix - Accordion Version */
+.founder-matrix {
+    margin-bottom: 8rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.founder-accordion-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.founder-accordion {
+    border-bottom: 1px solid #333333;
+    overflow: hidden;
+}
+
+.founder-accordion:first-child {
+    border-top: 1px solid #333333;
+}
+
+.founder-accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 2rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+    transition: background-color 0.3s ease;
+}
+
+.founder-accordion-header:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.founder-header-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.founder-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    color: #FFFFFF;
+    font-weight: 400;
+}
+
+.founder-title {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-action-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+}
+
+.founder-domain {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-content-muted-dark);
+}
+
+.accordion-icon {
+    color: var(--color-action-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.founder-accordion-body-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+}
+
+.founder-accordion.open .founder-accordion-body-wrapper {
+    grid-template-rows: 1fr;
+}
+
+.founder-accordion-body {
+    overflow: hidden;
+    padding: 0 1rem;
+}
+
+.founder-accordion-body p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-content-muted-dark);
+    padding-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+.founder-metrics {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    padding-bottom: 2rem;
+}
+
+.founder-metrics li {
+    font-size: 0.85rem;
+    color: #aaaaaa;
+    margin-bottom: 0.75rem;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.4;
+}
+
+.founder-metrics li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--color-action-blue);
+    font-size: 0.6rem;
+    line-height: 2;
+}
+
+.founder-metrics strong {
+    color: #e0e0e0;
+    font-weight: 600;
+}
+
+/* 3. Synergistic Multiplier Matrix */
+.synthesis-section {
+    margin-bottom: 8rem;
+    background-color: var(--color-bg-dark-elevated);
+    padding: 4rem 2rem;
+    border: 1px solid #333333;
+}
+
+.synthesis-architecture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+    .synthesis-architecture {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+}
+
+.synthesis-node {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    padding: 2rem 1rem;
+    max-width: 200px;
+}
+
+.node-icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-action-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    font-family: var(--font-family-heading);
+    font-size: 0.8rem;
+    color: var(--color-action-blue);
+    background-color: rgba(0, 102, 255, 0.05);
+}
+
+.synthesis-node h5 {
+    color: #FFFFFF;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.synthesis-node p {
+    font-size: 0.85rem;
+    color: var(--color-content-muted-dark);
+    line-height: 1.6;
+}
+
+.synthesis-connector {
+    width: 2px;
+    height: 40px;
+    background-color: #333333;
+    margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+    .synthesis-connector {
+        width: 40px;
+        height: 2px;
+        margin-top: 50px;
+        /* Align with icons roughly */
+    }
+}
+
+/* 4. Corporate Call To Action */
+.corporate-cta-section {
+    display: flex;
+    justify-content: center;
+}
+
+.corporate-cta-box {
+    background-color: var(--color-bg-dark-elevated);
+    border: 1px solid #333333;
+    padding: 4rem;
+    text-align: center;
+    max-width: 800px;
+    position: relative;
+}
+
+.corporate-cta-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-action-blue), transparent);
+}
+
+.cta-headline {
+    font-size: 2rem;
+    color: #FFFFFF;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+}
+
+.cta-body {
+    font-size: 1.1rem;
+    color: var(--color-content-muted-dark);
+    margin-bottom: 3rem;
+    line-height: 1.7;
+}
+
+.btn-institutional-primary {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid var(--color-action-blue);
+    padding: 1.25rem 2.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s ease;
+}
+
+.btn-institutional-primary:hover {
+    background-color: var(--color-action-blue);
+    color: #FFFFFF;
+    box-shadow: 0 0 20px rgba(0, 102, 255, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .investment-thesis-headline {
+        font-size: 2.5rem;
+    }
+
+    .about-section {
+        padding: 5rem 1.5rem;
+    }
+
+    .corporate-cta-box {
+        padding: 3rem 1.5rem;
+    }
+}
