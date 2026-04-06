@@ -29,16 +29,21 @@ export const SectionProductVision: React.FC = () => {
                     <div className="timeline-connector-line"></div>
                     <div className="timeline-nodes">
                         {ECOSYSTEM_NODES.map((node, index) => (
-                            <div 
-                                key={node.id} 
-                                className={`timeline-node-wrapper ${activeIndex === index ? 'active' : ''}`}
-                                onMouseEnter={() => setActiveIndex(index)}
-                                onClick={() => setActiveIndex(index)}
-                            >
-                                <div className="node-icon-container">
-                                    {node.icon}
+                            <div key={node.id} className={`timeline-item-container ${activeIndex === index ? 'active' : ''}`}>
+                                <div 
+                                    className={`timeline-node-wrapper ${activeIndex === index ? 'active' : ''}`}
+                                    onMouseEnter={() => setActiveIndex(index)}
+                                    onClick={() => setActiveIndex(index)}
+                                >
+                                    <div className="node-icon-container">
+                                        {node.icon}
+                                    </div>
+                                    <div className="node-label">{node.id.toUpperCase()}</div>
                                 </div>
-                                <div className="node-label">{node.id.toUpperCase()}</div>
+                                <div className={`mobile-description ${activeIndex === index ? 'active' : ''}`}>
+                                    <h3>{node.title}</h3>
+                                    <p>{node.description}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
