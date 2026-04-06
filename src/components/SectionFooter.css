@@ -97,4 +97,12 @@
     .footer-copy {
         font-size: 1.125rem;
     }
+
+    .cta-button-group {
+        flex-direction: column;
+    }
+
+    .cta-btn {
+        max-width: 100%;
+    }
 }

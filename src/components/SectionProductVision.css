@@ -134,10 +134,14 @@
 }
 
 @media (max-width: 768px) {
+    .product-vision-section {
+        padding: 5rem 1rem;
+    }
+
     .timeline-nodes {
         flex-direction: column;
-        align-items: center;
-        gap: 2rem;
+        align-items: flex-start;
+        gap: 1.5rem;
     }
     
     .timeline-connector-line {
@@ -145,6 +149,21 @@
     }
     
     .timeline-node-wrapper {
+        flex-direction: row;
+        width: 100%;
         opacity: 0.8;
+        justify-content: flex-start;
+    }
+
+    .node-icon-container {
+        margin-bottom: 0;
+        margin-right: 1.5rem;
+        width: 60px;
+        height: 60px;
+    }
+
+    .node-label {
+        font-size: 1rem;
+        text-align: left;
     }
 }
