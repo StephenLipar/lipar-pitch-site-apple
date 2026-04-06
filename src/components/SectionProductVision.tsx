@@ -1,91 +1,55 @@
 import React, { useState } from 'react';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
-import { Trophy, Medal, Crosshair, BarChart2, ShoppingCart } from 'lucide-react';
+import { Smartphone, Watch, Heart, Activity, Glasses } from 'lucide-react';
 import './SectionProductVision.css';
 
-const PILLARS = [
-    { id: 'leaderboards', icon: <Trophy className="pillar-icon" />, title: 'Leaderboards', description: 'Global and local rankings based on real verified launch data', image: '/images/Leaderboards.png' },
-    { id: 'leagues', icon: <Medal className="pillar-icon" />, title: 'Leagues', description: 'Skill tests, challenges and virtual competitions among peers', image: '/images/Leagues.png' },
-    { id: 'open-range', icon: <Crosshair className="pillar-icon" />, title: 'Open range', description: 'The core launch monitor experience. Instant, scalable shot tracking.', image: '/images/Open_Range.png' },
-    { id: 'insights', icon: <BarChart2 className="pillar-icon" />, title: 'Games & insights', description: 'Deep-dive analytics and practice games to lower handicaps', image: '/images/Insights.png' },
-    { id: 'store', icon: <ShoppingCart className="pillar-icon" />, title: 'Store & fitting', description: 'AI-driven club recommendations directly linked to swing mechanics', image: '/images/Store_Fitting.png' }
+const ECOSYSTEM_NODES = [
+    { id: 'iphone', icon: <Smartphone className="node-icon" />, title: 'Native Camera Integration', description: 'The core spatial intelligence experience. Instant, highly scalable shot tracking and complex biomechanical analysis processed silently via the Neural Engine without a dedicated app download.' },
+    { id: 'watch', icon: <Watch className="node-icon" />, title: 'Apple Watch Synchronization', description: 'Real-time haptic feedback, swing tempo analysis, and actionable coaching cues delivered straight to the wrist via native watchOS capabilities.' },
+    { id: 'healthkit', icon: <Heart className="node-icon" />, title: 'HealthKit Foundation', description: 'Detailed biomechanics, joint stress calculations, and cardiovascular exertion seamlessly written to the Health app to support holistic, AI-driven injury prevention and longevity modeling.' },
+    { id: 'fitness', icon: <Activity className="node-icon" />, title: 'Apple Sports & Fitness+ Synergy', description: 'Compare your personal launch metrics and swing speed against live PGA Tour benchmarks within Apple Sports, followed by customized recovery and strength modules triggered automatically in Fitness+.' },
+    { id: 'vision', icon: <Glasses className="node-icon" />, title: 'Vision Pro Spatial Replays', description: 'Deep-dive analytics where users can step inside their own swing in immersive, stereoscopic 3D, observing micro-mechanics and physics overlays from any angle in their physical space.' }
 ];
-
-const getPositionClass = (index: number, activeIndex: number) => {
-    let diff = (index - activeIndex) % PILLARS.length;
-    if (diff < 0) diff += PILLARS.length;
-    switch (diff) {
-        case 0: return 'center';
-        case 1: return 'mid-right';
-        case 2: return 'far-right';
-        case 3: return 'far-left';
-        case 4: return 'mid-left';
-        default: return 'hidden';
-    }
-};
 
 export const SectionProductVision: React.FC = () => {
     const { ref, hasIntersected } = useIntersectionObserver({ threshold: 0.1 });
-    const [activeIndex, setActiveIndex] = useState(2); // Start with 'Open range' as center
+    const [activeIndex, setActiveIndex] = useState(0);
 
     return (
         <section className="product-vision-section" id="product-vision">
             <div className="container">
                 <div className={`section-header fade-in-up ${hasIntersected ? 'visible' : ''}`}>
-                    <h2 className="section-title">Product Vision</h2>
-                    <p className="vision-subtitle">A technology layer for the modern golf ecosystem, turning performance data into commerce, engagement and community</p>
+                    <h2 className="section-title" style={{ maxWidth: '900px', margin: '0 auto' }}>Product Vision: The Unified Apple Performance Ecosystem</h2>
+                    <p className="vision-subtitle" style={{ maxWidth: '800px' }}>
+                        A foundational spatial technology layer that connects Apple's hardware and services into a continuous, unbroken loop of athletic improvement, biometric monitoring, and engagement.
+                    </p>
                 </div>
 
-                <div ref={ref} className="vision-toggles">
-                    {PILLARS.map((pillar, index) => (
-                        <div
-                            key={pillar.id}
-                            className={`vision-pillar ${activeIndex === index ? 'featured' : ''} fade-in-up delay-${Math.min(index * 100 + 100, 500)} ${hasIntersected ? 'visible' : ''}`}
-                            onClick={() => setActiveIndex(index)}
-                            style={{ cursor: 'pointer' }}
-                        >
-                            <div className={`pillar-icon-wrapper ${activeIndex === index ? 'pulse' : ''}`}>
-                                {pillar.icon}
-                            </div>
-                            <h4>{pillar.title}</h4>
-                            <p>{pillar.description}</p>
-                        </div>
-                    ))}
-                </div>
-
-                <div className={`mockup-container fade-in-up delay-600 ${hasIntersected ? 'visible' : ''}`}>
-                    <div className="mockup-screens">
-                        {PILLARS.map((pillar, index) => {
-                            const positionClass = getPositionClass(index, activeIndex);
-                            return (
-                                <div
-                                    key={`screen-${pillar.id}`}
-                                    className={`screen-wireframe ${positionClass}`}
-                                    onClick={() => setActiveIndex(index)}
-                                    style={{ cursor: 'pointer' }}
-                                >
-                                    <div className="screen-content-wrapper">
-                                        <img
-                                            src={pillar.image}
-                                            alt={`${pillar.title} screen`}
-                                            className="screen-image"
-                                            onError={(e) => {
-                                                (e.target as HTMLImageElement).style.display = 'none';
-                                                (e.target as HTMLImageElement).nextElementSibling?.classList.remove('hidden-fallback');
-                                            }}
-                                        />
-                                        <div className="screen-fallback hidden-fallback">
-                                            <div className="screen-header">LIPAR VISION</div>
-                                            <div className="screen-stat giant">{index === 2 ? '162' : '...'}</div>
-                                            <div className="screen-stat-label">{pillar.title}</div>
-                                        </div>
-                                    </div>
+                <div ref={ref} className={`ecosystem-timeline fade-in-up delay-200 ${hasIntersected ? 'visible' : ''}`}>
+                    <div className="timeline-connector-line"></div>
+                    <div className="timeline-nodes">
+                        {ECOSYSTEM_NODES.map((node, index) => (
+                            <div 
+                                key={node.id} 
+                                className={`timeline-node-wrapper ${activeIndex === index ? 'active' : ''}`}
+                                onMouseEnter={() => setActiveIndex(index)}
+                                onClick={() => setActiveIndex(index)}
+                            >
+                                <div className="node-icon-container">
+                                    {node.icon}
                                 </div>
-                            );
-                        })}
+                                <div className="node-label">{node.id.toUpperCase()}</div>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
+                <div className={`ecosystem-description fade-in-up delay-400 ${hasIntersected ? 'visible' : ''}`}>
+                    <div className="description-content">
+                        <h3>{ECOSYSTEM_NODES[activeIndex].title}</h3>
+                        <p>{ECOSYSTEM_NODES[activeIndex].description}</p>
+                    </div>
+                </div>
             </div>
         </section>
     );

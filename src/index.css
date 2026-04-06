@@ -4,34 +4,33 @@
   --color-action-blue-hover: #0052cc;
 
   /* Colors - Backgrounds */
-  --color-bg-light: #FAFAFA;
-  --color-bg-dark: #111111;
-  --color-bg-dark-elevated: #1A1A1A;
+  --color-bg-light: #FFFFFF;
+  --color-bg-dark: #000000;
+  --color-bg-dark-elevated: #1D1D1F;
 
   /* Colors - Content */
-  --color-content-light: #F3F4F6;
-  --color-content-dark: #1F2937;
-  --color-content-muted-light: #9CA3AF;
+  --color-content-light: #F5F5F7;
+  --color-content-dark: #1D1D1F;
+  --color-content-muted-light: #86868B;
   /* For dark bg */
-  --color-content-muted-dark: #6B7280;
+  --color-content-muted-dark: #86868B;
   /* For light bg */
 
-  /* Colors - Accents & Data */
-  --color-accent-green: #10B981;
-  --color-accent-yellow: #F59E0B;
-  --color-accent-red: #EF4444;
-  --color-accent-orange: #F97316;
-  --color-accent-teal: #14B8A6;
-  --color-accent-purple: #8B5CF6;
-  --color-accent-skyblue: #0EA5E9;
+  /* Colors - Accents */
+  --color-action-blue: #0071E3;
+  --color-action-blue-hover: #0077ED;
 
   /* Typography */
-  --font-family-heading: 'Red Hat Display', sans-serif;
-  --font-family-body: 'Red Hat Text', sans-serif;
+  --font-family-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --section-padding: clamp(4rem, 10vw, 8rem) 0;
 
   font-family: var(--font-family-body);
-  line-height: 1.6;
+  line-height: 1.47059;
   font-weight: 400;
+  letter-spacing: -0.022em;
 
   color-scheme: light dark;
   color: var(--color-content-dark);
@@ -62,8 +61,10 @@ h4,
 h5,
 h6 {
   font-family: var(--font-family-heading);
-  line-height: 1.2;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   margin: 0;
+  font-weight: 600;
 }
 
 p {
@@ -76,14 +77,13 @@ button,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--font-family-heading);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 400;
+  letter-spacing: 0;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none;
   box-sizing: border-box;
   line-height: normal;
@@ -127,7 +127,7 @@ button,
 .fade-in-up {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fade-in-up.visible {

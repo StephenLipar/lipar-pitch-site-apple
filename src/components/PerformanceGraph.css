@@ -118,34 +118,33 @@
 
 /* Animations */
 .train-bar {
-    fill: var(--color-action-blue);
-    opacity: 0.7;
-    stroke: rgba(0, 102, 255, 0.4);
+    fill: rgba(255, 255, 255, 0.15);
+    stroke: rgba(255, 255, 255, 0.2);
     stroke-width: 1px;
     border-radius: 4px;
 }
 
 .accuracy-pill {
-    fill: #0077FF;
-    /* Brighter, perfectly opaque blue */
+    fill: var(--color-bg-dark-elevated);
+    stroke: rgba(255, 255, 255, 0.2);
 }
 
 .accuracy-pill.highlight-pill {
-    fill: #10B981;
-    /* Bright green */
+    fill: #FFFFFF;
+    stroke: #FFFFFF;
 }
 
 .overlay-metric {
     font-family: var(--font-family-heading);
-    font-size: 14px;
-    font-weight: 700;
-    fill: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    fill: var(--color-content-light);
 }
 
 .overlay-metric.highlight {
     fill: #000000;
-    font-size: 16px;
-    font-weight: 900;
+    font-size: 15px;
+    font-weight: 800;
 }
 
 .overlay-metric-label {

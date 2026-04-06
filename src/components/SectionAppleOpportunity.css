@@ -1,12 +1,12 @@
 .opportunity-section {
-    background-color: var(--color-bg-light);
-    color: var(--color-content-dark);
-    padding: 8rem 2rem;
+    background-color: var(--color-bg-dark);
+    color: var(--color-content-light);
+    padding: var(--section-padding);
 }
 
 .opportunity-subtitle {
     font-size: 1.25rem;
-    color: var(--color-content-muted-dark);
+    color: var(--color-content-muted-light);
     margin-top: 1rem;
     max-width: 600px;
     margin-left: auto;
@@ -15,7 +15,7 @@
 
 .opportunity-intro-copy {
     font-size: 1.125rem;
-    color: var(--color-content-muted-dark);
+    color: var(--color-content-muted-light);
     margin-top: 2rem;
     max-width: 800px;
     margin-left: auto;
@@ -169,7 +169,22 @@
     gap: 1rem;
     font-size: 1.05rem;
     line-height: 1.5;
-    color: #E0E0E0;
+    color: var(--color-content-muted-light);
+}
+
+@keyframes fade-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animated-tab-item {
+    animation: fade-slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .point-bullet {
@@ -212,7 +227,7 @@
     font-weight: 800;
     letter-spacing: 0.1em;
     padding: 0.5rem 1rem;
-    border-radius: 4px;
+    border-radius: 999px;
     margin-bottom: 1.5rem;
 }
 

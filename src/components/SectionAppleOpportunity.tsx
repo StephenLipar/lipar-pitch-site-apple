@@ -1,51 +1,26 @@
 import React, { useState } from 'react';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
-import { Target, TrendingUp, DollarSign, Megaphone, LineChart, ChevronRight } from 'lucide-react';
+import { Target, TrendingUp, DollarSign, ChevronRight } from 'lucide-react';
 import './SectionAppleOpportunity.css';
 
 const TABS = [
     {
-        id: 'revenue',
-        title: 'Services & Hardware Revenue',
+        id: 'services',
+        title: 'Driving Services Revenue & Apple Intelligence+',
         icon: <DollarSign className="tab-icon" />,
         points: [
-            "Drive Apple One subscriptions by making advanced AI coaching an exclusive service",
-            "Increase iCloud adoption through massive storage needs of 4K 60fps swing video libraries",
-            "Accelerate Apple Watch hardware upgrades for golfers wanting high-fidelity sensor fusion",
-            "Anchor high-margin users mathematically tied to the iOS and watchOS ecosystem"
+            <><strong style={{color: '#FFF'}}>Pro-Level Fitness+ Tiers:</strong> LiPAR enables a highly differentiated, premium subscription tier within Apple Fitness+ focused on elite skill development and sports-specific biomechanical coaching. This directly supports and validates future Apple Intelligence+ monetization models with a tangible, high-value consumer application.</>,
+            <><strong style={{color: '#FFF'}}>Unbreakable Ecosystem Retention:</strong> Once an athlete's historical performance data, 3D swing mechanics, and personalized improvement trajectory live exclusively inside HealthKit and iCloud, the switching cost to a competitor platform (such as Android or Google) becomes practically insurmountable.</>,
+            <><strong style={{color: '#FFF'}}>Expanding Apple Sports:</strong> Transforming the Apple Sports app from a passive consumption interface for live scores into an active, personalized athletic development platform that seamlessly blends fan engagement with personal content creation and analysis.</>
         ]
     },
     {
-        id: 'engagement',
-        title: 'Ecosystem Lock-in',
+        id: 'hardware',
+        title: 'Product Differentiation & Hardware Upgrades',
         icon: <Target className="tab-icon" />,
         points: [
-            "Seamlessly link swing metrics into Apple Fitness+ for holistic golf health profiles",
-            "Provide instant, actionable feedback natively on the wrist during any practice session",
-            "Create network-effects among golfers sharing multi-camera swing analyses via iMessage",
-            "Make leaving the iPhone ecosystem unthinkable for serious golfers"
-        ]
-    },
-    {
-        id: 'differentiation',
-        title: 'Platform Dominance',
-        icon: <Megaphone className="tab-icon" />,
-        points: [
-            "Preempt competitors by offering the definitive first-party AI golf solution",
-            "Showcase the raw power of the Neural Engine and Core ML through real-time physics tracking",
-            "Establish absolute superiority in computer vision applications directly on-device",
-            "Turn every iPhone into an elite launch monitor out of the box"
-        ]
-    },
-    {
-        id: 'innovation',
-        title: 'Health & Sensor Innovation',
-        icon: <LineChart className="tab-icon" />,
-        points: [
-            "Capture the world’s largest and most precise dataset of golfer biomechanics",
-            "Pioneer new HealthKit schemas mapping rotational mobility and kinematic sequencing",
-            "Validate next-generation sensor-fusion algorithms blending LiDAR, IMU, and Vision",
-            "Expand watchOS utility from generic movement into pure athletic precision"
+            <><strong style={{color: '#FFF'}}>Vision Pro Immersive Video Integration:</strong> Users can capture their athletic movements natively on iPhone and review them in stunning 180-degree spatial video on Apple Vision Pro, analyzing skeletal mechanics and joint loads in full, stereoscopic 3D space.</>,
+            <><strong style={{color: '#FFF'}}>Accelerating Premium Hardware Demand:</strong> Establishing a highly differentiated, culturally resonant use case that justifies and accelerates the upgrade cycle for the newest, most expensive iPhone models in high-value international golf markets such as Japan, South Korea, and the United Kingdom.</>
         ]
     },
     {
@@ -53,10 +28,7 @@ const TABS = [
         title: 'Competitive Positioning',
         icon: <TrendingUp className="tab-icon" />,
         points: [
-            "Control the primary performance data layer for an elite global demographic",
-            "Marginalize legacy third-party hardware manufacturers (e.g. TrackMan, Foresight)",
-            "Command the digital golf ecosystem before fragmented third-parties establish moats",
-            "Reinforce the narrative of iPhone as a professional-grade athletic tool"
+            <><strong style={{color: '#FFF'}}>Owning the On-Device Moat:</strong> Decisively neutralizing competitor advances (such as Google Gemini's recent deployment in Olympic winter sports) by capturing the global market for ball-dominant sports with a zero-latency, privacy-first platform that Google simply cannot replicate without physical device dominance.</>
         ]
     }
 ];
@@ -71,12 +43,12 @@ export const SectionAppleOpportunity: React.FC = () => {
         <section className="opportunity-section" id="opportunity">
             <div className="container">
                 <div className={`section-header fade-in-up ${hasIntersected ? 'visible' : ''}`}>
-                    <h2 className="section-title">Immediate Strategic Applications.</h2>
+                    <h2 className="section-title">Immediate Strategic Applications for the Apple Ecosystem.</h2>
                     <p className="opportunity-subtitle">
-                        Leveraging LiPAR's computer vision capabilities translates directly to strategic advantages.
+                        Integrating LiPAR's system-level spatial artificial intelligence translates directly to massive compounding value across Apple's entire hardware and software portfolio.
                     </p>
                     <p className="opportunity-intro-copy mt-4">
-                        LiPAR’s ability to capture and measure swing data at scale transforms swing data into a proprietary strategic asset capable of driving services revenue, increasing ecosystem engagement, showcasing Apple hardware capabilities, accelerating health innovation and strengthening platform dominance.
+                        LiPAR activates the iPhone camera during the athlete's most performance-critical moments, transforming a historically passive optical sensor into a proprietary strategic asset that drives high-margin Services revenue, deepens ecosystem retention, and establishes Apple as the uncontested global category leader in on-device sports performance technology.
                     </p>
                 </div>
 
@@ -103,7 +75,7 @@ export const SectionAppleOpportunity: React.FC = () => {
                         </div>
                         <ul className="tab-points-list">
                             {activeTabData.points.map((point, idx) => (
-                                <li key={idx} className="tab-point-item">
+                                <li key={idx} className="tab-point-item animated-tab-item" style={{animationDelay: `${idx * 150}ms`}}>
                                     <div className="point-bullet"></div>
                                     <span>{point}</span>
                                 </li>
@@ -115,7 +87,7 @@ export const SectionAppleOpportunity: React.FC = () => {
                 <div className={`key-insight fade-in-up delay-400 ${hasIntersected ? 'visible' : ''}`}>
                     <div className="insight-badge">KEY INSIGHT</div>
                     <p className="insight-text">
-                        Owning this dataset isn't just a marketing advantage—it directly enables better product development methodologies and creates a formidable, <strong>long-term competitive moat</strong>.
+                        Integrating this capability isn't just a software feature update—it is a profound retention mechanism aimed precisely at one of the most emotionally invested, highest-spending demographics in global sport, creating a formidable, <strong>long-term competitive moat</strong>.
                     </p>
                 </div>
             </div>

@@ -10,30 +10,30 @@ export const TechnicalOverview: React.FC = () => {
         <section className="tech-section" id="architecture">
             <div ref={ref} className={`tech-overview-container fade-in-up delay-400 ${hasIntersected ? 'visible' : ''}`}>
                 <div className="tech-header">
-                    <h3 className="tech-title">Technical Architecture</h3>
-                    <p className="tech-subtitle">Leveraging Sensor-Fusion by combining iPhone LiDAR with an array of Computer-Vision AI models.</p>
+                    <h3 className="tech-title">Technical Architecture: Engineered Exclusively for Apple Silicon</h3>
+                    <p className="tech-subtitle">Leveraging native sensor-fusion by seamlessly blending the CPU, GPU, and the 16-core Apple Neural Engine to dynamically create the most effective hybrid execution plan for spatial tracking.</p>
                 </div>
 
                 <div className="tech-grid">
                     <div className="tech-card">
                         <Scan className="tech-icon" />
                         <h4>LiDAR Spatial Grounding</h4>
-                        <p>Live 3D spatial mesh reduces reprojection error and anchors trajectory accuracy across environments.</p>
+                        <p>Live 3D spatial mesh generation utilizing the ARKit framework drastically reduces reprojection error and anchors trajectory accuracy across highly variable and uncontrollable environmental conditions.</p>
                     </div>
                     <div className="tech-card">
                         <Crosshair className="tech-icon" />
-                        <h4>Precision Detection</h4>
-                        <p>Object detection pipeline achieving 99.5% mAP@50 and 99.7% Precision. Isolates active ball from multi-ball scenes in real-time.</p>
+                        <h4>Core ML Optimization</h4>
+                        <p>Our proprietary object detection pipeline is highly optimized via Core ML Tools, achieving 99.5% mAP@50. We utilize advanced weight compression techniques specifically designed for rapid, low-power execution on Mac, iPad, and iPhone hardware.</p>
                     </div>
                     <div className="tech-card">
                         <Activity className="tech-icon" />
-                        <h4>Robust Tracking</h4>
-                        <p>Concurrent body, hand, and high-speed golf ball tracking under varying lighting and environmental conditions.</p>
+                        <h4>Robust Tracking via MLTensor</h4>
+                        <p>Efficient, highly stateful models concurrently track body, hand, and high-speed ball physics using complex multi-dimensional arrays, all without draining battery life or triggering thermal throttling on the device.</p>
                     </div>
                     <div className="tech-card">
                         <Database className="tech-icon" />
                         <h4>Physics Engine Predictions</h4>
-                        <p>Outputs Ball Speed, Launch Angle, Spin Rate & Axis, Carry, Total, and precise Shot Direction.</p>
+                        <p>Outputs professional-grade ball speed, launch angle, spin rate, and carry, automatically formatted for immediate, seamless integration into HealthKit and Fitness+ data streams.</p>
                     </div>
                 </div>
 
@@ -41,8 +41,8 @@ export const TechnicalOverview: React.FC = () => {
                     <div className="blur-overlay">
                         <Lock className="lock-icon" />
                         <h4>Proprietary IP & Architecture</h4>
-                        <p>High-Performance Edge Vision System, Multi-Model Tracking Pipeline, Advanced Physics Engine, and Autonomous Reinforcement Data Loops.</p>
-                        <div className="nda-badge">LOI/NDA REQUIRED TO VIEW</div>
+                        <p>Native Core ML Vision System, On-Device Physics Engine, and advanced integration protocols ready for immediate deployment across iOS, watchOS, and visionOS.</p>
+                        <div className="nda-badge">ARCHITECTURE REVIEW REQUIRES NDA</div>
                     </div>
                     <div className="blurred-content">
                         <div className="blur-line title"></div>

@@ -35,14 +35,14 @@ export const PerformanceGraph: React.FC = () => {
                     <p className="graph-subtitle">Continuous accuracy improvements as the active dataset scales.</p>
                 </div>
                 <div className="graph-svg-wrapper">
-                    <svg viewBox="-5 0 490 280" className="chart-svg" preserveAspectRatio="xMidYMid meet">
+                    <svg viewBox="-35 -15 525 295" className="chart-svg" preserveAspectRatio="xMidYMid meet">
                         <defs>
                             <linearGradient id="chartGradient1" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="var(--color-accent-teal)" stopOpacity="0.8" />
-                                <stop offset="100%" stopColor="var(--color-bg-dark-elevated)" stopOpacity="0" />
+                                <stop offset="0%" stopColor="rgba(255,255,255,0.3)" />
+                                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
                             </linearGradient>
-                            <filter id="cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
-                                <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="var(--color-accent-teal)" floodOpacity="0.9" />
+                            <filter id="white-glow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#ffffff" floodOpacity="0.4" />
                             </filter>
                         </defs>
 
@@ -68,7 +68,7 @@ export const PerformanceGraph: React.FC = () => {
                         <text x="460" y="230" className="axis-label text-center">N=1000</text>
 
                         <text x="250" y="260" className="axis-label text-center muted">Training Dataset Size</text>
-                        <text x="-120" y="-10" transform="rotate(-90)" className="axis-label text-center muted" dominantBaseline="middle">Test Mean APE (%)</text>
+                        <text x="-120" y="-25" transform="rotate(-90)" className="axis-label text-center muted" dominantBaseline="middle">Test Mean APE (%)</text>
 
                         {/* Y = 200 - (val / 12% * 200) */}
                         <path
@@ -90,25 +90,25 @@ export const PerformanceGraph: React.FC = () => {
                                L 310 80.2
                                L 460 148.3"
                             fill="none"
-                            stroke="var(--color-accent-teal)"
+                            stroke="#ffffff"
                             strokeWidth="3"
                             className="chart-line"
                         />
 
                         <g className="accuracy-overlays">
-                            <circle cx="40" cy="6.4" r="6" fill="var(--color-accent-teal)" stroke="#FFFFFF" strokeWidth="2" filter="url(#cyan-glow)" />
+                            <circle cx="40" cy="6.4" r="6" fill="#000000" stroke="#FFFFFF" strokeWidth="2" filter="url(#white-glow)" />
                             <text x="40" y="-8" className="point-label highlight-teal">11.62%</text>
 
-                            <circle cx="130" cy="61.2" r="6" fill="var(--color-accent-teal)" stroke="#FFFFFF" strokeWidth="2" filter="url(#cyan-glow)" />
+                            <circle cx="130" cy="61.2" r="6" fill="#000000" stroke="#FFFFFF" strokeWidth="2" filter="url(#white-glow)" />
                             <text x="130" y="47" className="point-label highlight-teal">8.33%</text>
 
-                            <circle cx="220" cy="59.7" r="6" fill="var(--color-accent-teal)" stroke="#FFFFFF" strokeWidth="2" filter="url(#cyan-glow)" />
+                            <circle cx="220" cy="59.7" r="6" fill="#000000" stroke="#FFFFFF" strokeWidth="2" filter="url(#white-glow)" />
                             <text x="220" y="45" className="point-label highlight-teal">8.42%</text>
 
-                            <circle cx="310" cy="80.2" r="6" fill="var(--color-accent-teal)" stroke="#FFFFFF" strokeWidth="2" filter="url(#cyan-glow)" />
+                            <circle cx="310" cy="80.2" r="6" fill="#000000" stroke="#FFFFFF" strokeWidth="2" filter="url(#white-glow)" />
                             <text x="310" y="66" className="point-label highlight-teal">7.19%</text>
 
-                            <circle cx="460" cy="148.3" r="6" fill="var(--color-accent-teal)" stroke="#FFFFFF" strokeWidth="2" filter="url(#cyan-glow)" />
+                            <circle cx="460" cy="148.3" r="6" fill="#000000" stroke="#FFFFFF" strokeWidth="2" filter="url(#white-glow)" />
                             <text x="460" y="132" className="point-label highlight-teal">3.10%</text>
                         </g>
                     </svg>
@@ -122,7 +122,7 @@ export const PerformanceGraph: React.FC = () => {
                     <p className="graph-subtitle">Data density clearly correlates with peak accuracy (MedAPE).</p>
                 </div>
                 <div className="graph-svg-wrapper">
-                    <svg viewBox="-5 0 490 280" className="chart-svg" preserveAspectRatio="xMidYMid meet">
+                    <svg viewBox="-35 -15 525 295" className="chart-svg" preserveAspectRatio="xMidYMid meet">
                         {/* Y Axis Grid (Max 65 shots) */}
                         <line x1="20" y1="15.3" x2="480" y2="15.3" className="grid-line" />
                         <line x1="20" y1="76.9" x2="480" y2="76.9" className="grid-line" />
@@ -143,7 +143,7 @@ export const PerformanceGraph: React.FC = () => {
                         <text x="412" y="230" className="axis-label text-center">{'>='} 140</text>
 
                         <text x="250" y="260" className="axis-label text-center muted">Ball Speed Range (mph)</text>
-                        <text x="-120" y="-10" transform="rotate(-90)" className="axis-label text-center muted" dominantBaseline="middle">Training Shots</text>
+                        <text x="-100" y="-25" transform="rotate(-90)" className="axis-label text-center muted" dominantBaseline="middle">Training Shots</text>
 
                         {/* Histogram Bars (Train Data Background) */}
                         <g className="data-points">
@@ -169,29 +169,28 @@ export const PerformanceGraph: React.FC = () => {
 
                         {/* SVG Filter for Drop Shadow to prevent Safari render bugs */}
                         <defs>
-                            <filter id="pill-shadow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#000000" floodOpacity="0.5" />
-                            </filter>
-                            <filter id="green-glow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feDropShadow dx="0" dy="0" stdDeviation="6" floodColor="#10B981" floodOpacity="0.6" />
+                            <filter id="pill-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#000000" floodOpacity="0.8" />
                             </filter>
                         </defs>
 
                         {/* Accuracy Overlays (MedAPE) */}
                         <g className="accuracy-overlays">
-                            <rect x={60.5 - 32} y={100 - 16} width="64" height="32" rx="16" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
+                            {/* Standardize pill structure to prevent overlap and messy aesthetics */}
+                            
+                            <rect x={60.5 - 28} y={100 - 14} width="56" height="28" rx="14" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
                             <text x="60.5" y="100" className="overlay-metric" dominantBaseline="middle" textAnchor="middle">3.94%</text>
 
-                            <rect x={141.5 - 32} y={100 - 16} width="64" height="32" rx="16" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
+                            <rect x={141.5 - 28} y={100 - 14} width="56" height="28" rx="14" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
                             <text x="141.5" y="100" className="overlay-metric" dominantBaseline="middle" textAnchor="middle">2.94%</text>
 
-                            <rect x={222.5 - 38} y={100 - 20} width="76" height="40" rx="20" className="accuracy-pill highlight-pill" filter="url(#green-glow)" />
+                            <rect x={222.5 - 34} y={100 - 18} width="68" height="36" rx="18" className="accuracy-pill highlight-pill" filter="url(#pill-shadow)" />
                             <text x="222.5" y="100" className="overlay-metric highlight" dominantBaseline="middle" textAnchor="middle">2.57%</text>
 
-                            <rect x={303.5 - 32} y={100 - 16} width="64" height="32" rx="16" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
+                            <rect x={303.5 - 28} y={100 - 14} width="56" height="28" rx="14" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
                             <text x="303.5" y="100" className="overlay-metric" dominantBaseline="middle" textAnchor="middle">3.15%</text>
 
-                            <rect x={412 - 32} y={100 - 16} width="64" height="32" rx="16" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
+                            <rect x={412 - 28} y={100 - 14} width="56" height="28" rx="14" className="accuracy-pill default-pill" filter="url(#pill-shadow)" />
                             <text x="412" y="100" className="overlay-metric" dominantBaseline="middle" textAnchor="middle">5.65%</text>
 
                             <text x="222.5" y="65" className="overlay-metric-label" dominantBaseline="middle" textAnchor="middle">MEDIAN ERROR</text>

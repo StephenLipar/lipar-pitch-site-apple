@@ -1,9 +1,8 @@
 .tech-section {
     background-color: var(--color-bg-dark-elevated);
-    padding: 6rem 2rem;
+    padding: var(--section-padding);
     position: relative;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
-    /* Divider between sections */
 }
 
 .tech-overview-container {
@@ -25,9 +24,11 @@
 }
 
 .tech-subtitle {
-    font-size: 1.25rem;
-    color: var(--color-action-blue);
-    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--color-content-muted-light);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
 }
 
 .tech-grid {
@@ -38,17 +39,39 @@
 }
 
 .tech-card {
-    background-color: var(--color-bg-dark-elevated);
-    padding: 1.5rem;
-    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.02);
+    padding: 2rem;
+    border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.06), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.tech-card:hover::before {
+    opacity: 1;
 }
 
 .tech-icon {
-    color: var(--color-action-blue);
-    width: 28px;
-    height: 28px;
-    margin-bottom: 1rem;
+    color: #FFFFFF;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 1.5rem;
 }
 
 .tech-card h4 {
@@ -143,15 +166,18 @@
 }
 
 .nda-badge {
-    background-color: var(--color-accent-red);
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #000000;
     font-size: 0.85rem;
-    font-family: var(--font-family-heading);
-    font-weight: 800;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    letter-spacing: 0.05em;
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    letter-spacing: 0;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.confidential-section:hover .nda-badge {
+    transform: scale(1.05);
 }
 
 @media (max-width: 1024px) {

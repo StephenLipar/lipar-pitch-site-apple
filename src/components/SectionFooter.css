@@ -1,7 +1,7 @@
 .footer-section {
-    background-color: var(--color-bg-light);
-    color: var(--color-content-dark);
-    padding: 8rem 2rem 0;
+    background: linear-gradient(to bottom, #000000, #1D1D1F);
+    color: #FFFFFF;
+    padding: var(--section-padding) 2rem 0;
     display: flex;
     flex-direction: column;
 }
@@ -14,21 +14,22 @@
 
 .footer-headline {
     font-size: 3.5rem;
-    font-weight: 900;
+    font-weight: 700;
     margin-bottom: 2rem;
-    color: var(--color-content-dark);
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
 }
 
 .footer-copy {
     font-size: 1.25rem;
-    color: var(--color-content-muted-dark);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    color: var(--color-content-muted-light);
+    line-height: 1.6;
+    margin-bottom: 2rem;
 }
 
 .footer-copy strong {
-    color: var(--color-content-dark);
-    font-weight: 800;
+    color: #FFFFFF;
+    font-weight: 600;
 }
 
 .cta-container {
@@ -73,7 +74,7 @@
 
 .cta-subtext {
     font-size: 0.875rem;
-    color: var(--color-content-muted-dark);
+    color: var(--color-content-muted-light);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 600;
